@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascii-video-generator"
+version = "0.2.0"
+description = "Convert videos into detailed, colored ASCII art for terminal playback and MP4 export."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PROJECT_0 contributors" }]
+dependencies = ["numpy>=1.23,<3", "opencv-python>=4.8,<5"]
+
+[project.scripts]
+av = "ascii_video.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7.4,<9"]
+
+[tool.setuptools.packages.find]
+include = ["ascii_video*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
